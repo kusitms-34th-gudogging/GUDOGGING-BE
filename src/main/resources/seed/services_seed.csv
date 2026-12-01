@@ -1,0 +1,196 @@
+﻿name,category,logo_url,cancel_url,default_amount,sort_order
+Netflix 광고형 스탠다드,VIDEO_OTT,/logos/netflix.png,https://www.netflix.com/cancelplan,7000,1
+Netflix 스탠다드,VIDEO_OTT,/logos/netflix.png,https://www.netflix.com/cancelplan,13500,2
+Netflix 프리미엄,VIDEO_OTT,/logos/netflix.png,https://www.netflix.com/cancelplan,17000,3
+YouTube Premium,VIDEO_OTT,/logos/youtube-premium.png,https://www.youtube.com/paid_memberships,14900,4
+YouTube Premium Lite,VIDEO_OTT,/logos/youtube-premium.png,https://www.youtube.com/paid_memberships,8500,5
+쿠팡플레이 스포츠패스(와우회원),VIDEO_OTT,/logos/coupang-play.png,https://loyalty.coupang.com/loyalty/management/home,12400,6
+쿠팡플레이 스포츠패스(일반),VIDEO_OTT,/logos/coupang-play.png,https://loyalty.coupang.com/loyalty/management/home,19300,7
+쿠팡플레이 프리미엄 패스 (웹),VIDEO_OTT,/logos/coupang-play.png,https://loyalty.coupang.com/loyalty/management/home,3900,8
+쿠팡플레이 프리미엄 패스 (앱),VIDEO_OTT,/logos/coupang-play.png,https://loyalty.coupang.com/loyalty/management/home,4500,9
+티빙 광고형 스탠다드,VIDEO_OTT,/logos/tving.png,https://www.tving.com/account/membership,5500,10
+티빙 베이직,VIDEO_OTT,/logos/tving.png,https://www.tving.com/account/membership,9500,11
+티빙 스탠다드,VIDEO_OTT,/logos/tving.png,https://www.tving.com/account/membership,13500,12
+티빙 프리미엄,VIDEO_OTT,/logos/tving.png,https://www.tving.com/account/membership,17000,13
+Disney+ 스탠다드,VIDEO_OTT,/logos/disney-plus.png,https://www.disneyplus.com/account/subscription,11500,14
+Disney+ 프리미엄,VIDEO_OTT,/logos/disney-plus.png,https://www.disneyplus.com/account/subscription,16500,15
+웨이브 광고형 스탠다드,VIDEO_OTT,/logos/wavve.png,https://www.wavve.com/voucher/?voucher-type=wavve,5500,16
+웨이브 베이직,VIDEO_OTT,/logos/wavve.png,https://www.wavve.com/voucher/?voucher-type=wavve,7900,17
+웨이브 스탠다드,VIDEO_OTT,/logos/wavve.png,https://www.wavve.com/voucher/?voucher-type=wavve,10900,18
+웨이브 프리미엄,VIDEO_OTT,/logos/wavve.png,https://www.wavve.com/voucher/?voucher-type=wavve,13900,19
+라프텔 베이직,VIDEO_OTT,/logos/laftel.png,https://laftel.net/membership/landing,9900,20
+라프텔 프리미엄,VIDEO_OTT,/logos/laftel.png,https://laftel.net/membership/landing,14900,21
+왓챠 베이직,VIDEO_OTT,/logos/watcha.png,,7900,22
+왓챠 프리미엄,VIDEO_OTT,/logos/watcha.png,,12900,23
+스포티비 나우 베이직,VIDEO_OTT,/logos/spotv.png,,9900,24
+스포티비 나우 프리미엄,VIDEO_OTT,/logos/spotv.png,,19900,25
+스포티비 나우 KBO 월간권,VIDEO_OTT,/logos/spotv.png,,14900,26
+Apple TV+,VIDEO_OTT,/logos/apple-tv.png,https://apps.apple.com/account/subscriptions,6500,27
+Prime Video,VIDEO_OTT,/logos/prime-video.png,https://www.primevideo.com/settings,8087,28
+YouTube Music Premium,MUSIC,/logos/youtube-music.png,https://www.youtube.com/paid_memberships,11990,29
+Spotify Individual,MUSIC,/logos/spotify.png,https://www.spotify.com/account/subscription/,11990,30
+Spotify Basic,MUSIC,/logos/spotify.png,https://www.spotify.com/account/subscription/,8690,31
+Spotify Student,MUSIC,/logos/spotify.png,https://www.spotify.com/account/subscription/,6600,32
+Spotify Duo,MUSIC,/logos/spotify.png,https://www.spotify.com/account/subscription/,17985,33
+멜론 스트리밍 클럽,MUSIC,/logos/melon.png,,8690,34
+멜론 모바일 스트리밍 클럽,MUSIC,/logos/melon.png,,7590,35
+멜론 스트리밍 플러스,MUSIC,/logos/melon.png,,11990,36
+멜론 Hi-Fi 스트리밍 클럽,MUSIC,/logos/melon.png,,13200,37
+멜론 MP3 10 플러스,MUSIC,/logos/melon.png,,15950,38
+멜론 MP3 30 플러스,MUSIC,/logos/melon.png,,28490,39
+지니뮤직 음악감상,MUSIC,/logos/genie-music.png,,9240,40
+지니뮤직 스마트 음악감상(모바일),MUSIC,/logos/genie-music.png,,8140,41
+지니뮤직 초고음질 무제한 음악감상,MUSIC,/logos/genie-music.png,,15400,42
+플로 모바일 무제한 듣기,MUSIC,/logos/flo.png,,7590,43
+플로 무제한 듣기,MUSIC,/logos/flo.png,,8690,44
+플로 무제한 듣기+오프라인,MUSIC,/logos/flo.png,,11990,45
+벅스 무제한 듣기,MUSIC,/logos/bugs.png,,8690,46
+벅스 모바일 무제한 듣기,MUSIC,/logos/bugs.png,,7590,47
+벅스 무제한 듣기+오프라인,MUSIC,/logos/bugs.png,,11990,48
+Apple Music 개인,MUSIC,/logos/apple-music.png,https://apps.apple.com/account/subscriptions,8900,49
+Apple Music 가족,MUSIC,/logos/apple-music.png,https://apps.apple.com/account/subscriptions,13500,50
+V컬러링,MUSIC,/logos/v-coloring.png,,3300,51
+V컬러링플러스,MUSIC,/logos/v-coloring.png,,4400,52
+쿠팡 와우 멤버십,SHOPPING_DELIVERY,/logos/coupang-wow.png,https://loyalty.coupang.com/loyalty/management/home,7890,53
+네이버플러스 멤버십,SHOPPING_DELIVERY,/logos/naver-plus.png,https://nid.naver.com/membership/my,4900,54
+배달의민족 배민클럽,SHOPPING_DELIVERY,/logos/baemin.png,,3990,55
+컬리멤버스,SHOPPING_DELIVERY,/logos/kurly-members.png,,1900,56
+신세계 유니버스 클럽,SHOPPING_DELIVERY,/logos/shinsegae-universe-club.png,,30000,57
+요기요 요기패스X,SHOPPING_DELIVERY,/logos/yogiyo.png,,2900,58
+T 우주 우주패스 all,SHOPPING_DELIVERY,/logos/t-universe.png,,9900,59
+T 우주 우주패스 mini,SHOPPING_DELIVERY,/logos/t-universe.png,,4900,60
+T 우주 우주패스 life,SHOPPING_DELIVERY,/logos/t-universe.png,,9900,61
+스타벅스 버디 패스,SHOPPING_DELIVERY,/logos/starbucks-buddy-pass.png,,7900,62
+쏘카 패스포트,SHOPPING_DELIVERY,/logos/socar-passport.png,,9900,63
+Super Duolingo,EDUCATION,/logos/duolingo.png,,17000,64
+스픽 프리미엄,EDUCATION,/logos/speak.png,,29000,65
+스픽 프리미엄 플러스,EDUCATION,/logos/speak.png,,69000,66
+말해보카 1인 멤버십,EDUCATION,/logos/malhaevoca.png,,19500,67
+밀리의 서재 전자책,EDUCATION,/logos/millie.png,,11900,68
+밀리의 서재 종이책 포함,EDUCATION,/logos/millie.png,,19800,69
+윌라 베이직,EDUCATION,/logos/welaaa.png,,12500,70
+윌라 패밀리,EDUCATION,/logos/welaaa.png,,16900,71
+클래스101+,EDUCATION,/logos/class101-plus.png,,19900,72
+콴다 프리미엄,EDUCATION,/logos/qanda.png,,18500,73
+링글 베이직,EDUCATION,/logos/ringle.png,,29000,74
+링글 프리미엄 플러스,EDUCATION,/logos/ringle.png,,69000,75
+링글 올인원,EDUCATION,/logos/ringle.png,,79000,76
+링글 AI 전화,EDUCATION,/logos/ringle.png,,29000,77
+케이크 플러스,EDUCATION,/logos/cake-plus.png,,16000,78
+Cambly 매일 15분,EDUCATION,/logos/cambly.png,,174150,79
+Cambly 매일 30분,EDUCATION,/logos/cambly.png,,295650,80
+롱블랙 멤버십,EDUCATION,/logos/longblack.png,,5900,81
+열품타 프리미엄,EDUCATION,/logos/yeolpumta.png,,5900,82
+ChatGPT Go,PRODUCTIVITY_AI,/logos/chatgpt.png,https://chatgpt.com/#settings/Account,13000,83
+ChatGPT Plus,PRODUCTIVITY_AI,/logos/chatgpt.png,https://chatgpt.com/#settings/Account,29000,84
+ChatGPT Pro 100,PRODUCTIVITY_AI,/logos/chatgpt.png,https://chatgpt.com/#settings/Account,159000,85
+ChatGPT Pro 200,PRODUCTIVITY_AI,/logos/chatgpt.png,https://chatgpt.com/#settings/Account,299000,86
+ChatGPT Pro 500,PRODUCTIVITY_AI,/logos/chatgpt.png,https://chatgpt.com/#settings/Account,790000,87
+Google AI Plus,PRODUCTIVITY_AI,/logos/google-ai.png,https://one.google.com/settings,7500,88
+Google AI Pro,PRODUCTIVITY_AI,/logos/google-ai.png,https://one.google.com/settings,29000,89
+Google AI Ultra(한도 5배),PRODUCTIVITY_AI,/logos/google-ai.png,https://one.google.com/settings,119000,90
+Google AI Ultra(한도 20배),PRODUCTIVITY_AI,/logos/google-ai.png,https://one.google.com/settings,300000,91
+Canva Pro,PRODUCTIVITY_AI,/logos/canva.png,https://www.canva.com/settings/billing-and-plans,9900,92
+Notion Plus,PRODUCTIVITY_AI,/logos/notion.png,,16800,93
+Notion Business,PRODUCTIVITY_AI,/logos/notion.png,,36000,94
+Microsoft 365 Personal,PRODUCTIVITY_AI,/logos/microsoft-365.png,https://account.microsoft.com/services,12500,95
+Microsoft 365 Family,PRODUCTIVITY_AI,/logos/microsoft-365.png,https://account.microsoft.com/services,15500,96
+Microsoft 365 Premium,PRODUCTIVITY_AI,/logos/microsoft-365.png,https://account.microsoft.com/services,29000,97
+미리캔버스 Pro,PRODUCTIVITY_AI,/logos/miricanvas.png,,14900,98
+Perplexity Pro,PRODUCTIVITY_AI,/logos/perplexity.png,https://www.perplexity.ai/settings/account,27000,99
+Perplexity Max,PRODUCTIVITY_AI,/logos/perplexity.png,https://www.perplexity.ai/settings/account,270000,100
+Claude Pro,PRODUCTIVITY_AI,/logos/claude.png,https://claude.ai/settings/billing,33000,101
+Claude Max,PRODUCTIVITY_AI,/logos/claude.png,https://claude.ai/settings/billing,199000,102
+Claude Ultra,PRODUCTIVITY_AI,/logos/claude.png,https://claude.ai/settings/billing,449000,103
+Adobe Creative Cloud CC Pro(모든 앱),PRODUCTIVITY_AI,/logos/adobe-creative-cloud.png,https://account.adobe.com/plans,87900,104
+Adobe Creative Cloud 포토그래피(1TB),PRODUCTIVITY_AI,/logos/adobe-creative-cloud.png,https://account.adobe.com/plans,30300,105
+Adobe Creative Cloud Lightroom(1TB),PRODUCTIVITY_AI,/logos/adobe-creative-cloud.png,https://account.adobe.com/plans,15200,106
+Grammarly Pro,PRODUCTIVITY_AI,/logos/grammarly.png,https://account.grammarly.com/subscription,40500,107
+DeepL Individual,PRODUCTIVITY_AI,/logos/deepl.png,,14162,108
+Midjourney Basic,PRODUCTIVITY_AI,/logos/midjourney.png,https://www.midjourney.com/account,13500,109
+Midjourney Standard,PRODUCTIVITY_AI,/logos/midjourney.png,https://www.midjourney.com/account,40500,110
+Midjourney Pro,PRODUCTIVITY_AI,/logos/midjourney.png,https://www.midjourney.com/account,81000,111
+Midjourney Mega,PRODUCTIVITY_AI,/logos/midjourney.png,https://www.midjourney.com/account,162000,112
+Cursor Plus,PRODUCTIVITY_AI,/logos/cursor.png,https://cursor.com/dashboard,11880,113
+Cursor Premium,PRODUCTIVITY_AI,/logos/cursor.png,https://cursor.com/dashboard,44550,114
+Cursor Super,PRODUCTIVITY_AI,/logos/cursor.png,https://cursor.com/dashboard,148500,115
+Cursor Ultra,PRODUCTIVITY_AI,/logos/cursor.png,https://cursor.com/dashboard,297000,116
+GitHub Copilot Pro,PRODUCTIVITY_AI,/logos/github-copilot.png,https://github.com/settings/copilot,13500,117
+GitHub Copilot Pro+,PRODUCTIVITY_AI,/logos/github-copilot.png,https://github.com/settings/copilot,52650,118
+Figma Professional Full,PRODUCTIVITY_AI,/logos/figma.png,,27000,119
+Figma Professional Dev,PRODUCTIVITY_AI,/logos/figma.png,,20250,120
+Figma Professional Collab,PRODUCTIVITY_AI,/logos/figma.png,,6750,121
+Zoom Pro,PRODUCTIVITY_AI,/logos/zoom.png,https://zoom.us/billing,22937,122
+Zoom Business,PRODUCTIVITY_AI,/logos/zoom.png,https://zoom.us/billing,29687,123
+Slack Pro,PRODUCTIVITY_AI,/logos/slack.png,,11813,124
+Slack Business+,PRODUCTIVITY_AI,/logos/slack.png,,24300,125
+Goodnotes 베이직,PRODUCTIVITY_AI,/logos/goodnotes.png,,2200,126
+Gamma Plus,PRODUCTIVITY_AI,/logos/gamma.png,,16200,127
+Gamma Pro,PRODUCTIVITY_AI,/logos/gamma.png,,33750,128
+Gamma Ultra,PRODUCTIVITY_AI,/logos/gamma.png,,135000,129
+CapCut Pro(웹),PRODUCTIVITY_AI,/logos/capcut.png,,25000,130
+CapCut Ultra(웹),PRODUCTIVITY_AI,/logos/capcut.png,,112000,131
+CapCut Standard(앱),PRODUCTIVITY_AI,/logos/capcut.png,,9900,132
+CapCut Pro(앱),PRODUCTIVITY_AI,/logos/capcut.png,,19800,133
+Grok X Plus,PRODUCTIVITY_AI,/logos/grok.png,,11880,134
+Grok X Premium,PRODUCTIVITY_AI,/logos/grok.png,,44550,135
+Grok X Super,PRODUCTIVITY_AI,/logos/grok.png,,148500,136
+Grok X Ultra,PRODUCTIVITY_AI,/logos/grok.png,,297000,137
+SuperGrok(기존),PRODUCTIVITY_AI,/logos/grok.png,,40500,138
+SuperGrok Heavy(기존),PRODUCTIVITY_AI,/logos/grok.png,,405000,139
+Genspark Plus,PRODUCTIVITY_AI,/logos/genspark.png,,33737,140
+Genspark Pro,PRODUCTIVITY_AI,/logos/genspark.png,,337487,141
+VLLO 프리미엄,PRODUCTIVITY_AI,/logos/vllo.png,,4900,142
+VLLO Premium PLUS,PRODUCTIVITY_AI,/logos/vllo.png,,6900,143
+투두메이트 프리미엄,PRODUCTIVITY_AI,/logos/todomate.png,,2500,144
+위버스 DM(아티스트 1인),ENTERTAINMENT,/logos/weverse.png,,4500,145
+버블 1인권,ENTERTAINMENT,/logos/bubble.png,,5000,146
+버블 2인권,ENTERTAINMENT,/logos/bubble.png,,9800,147
+버블 3인권,ENTERTAINMENT,/logos/bubble.png,,14500,148
+버블 4인권,ENTERTAINMENT,/logos/bubble.png,,19300,149
+Xbox Game Pass Essential,ENTERTAINMENT,/logos/xbox-game-pass.png,https://account.microsoft.com/services,10800,150
+Xbox Game Pass Premium,ENTERTAINMENT,/logos/xbox-game-pass.png,https://account.microsoft.com/services,14900,151
+Xbox Game Pass Ultimate,ENTERTAINMENT,/logos/xbox-game-pass.png,https://account.microsoft.com/services,19000,152
+PC Game Pass,ENTERTAINMENT,/logos/xbox-game-pass.png,https://account.microsoft.com/services,15500,153
+PlayStation Plus 에센셜,ENTERTAINMENT,/logos/playstation-plus.png,,10800,154
+PlayStation Plus 스페셜,ENTERTAINMENT,/logos/playstation-plus.png,,18000,155
+PlayStation Plus 디럭스,ENTERTAINMENT,/logos/playstation-plus.png,,21000,156
+Nintendo Switch Online 개인,ENTERTAINMENT,/logos/nintendo-switch-online.png,,5900,157
+리디셀렉트,ENTERTAINMENT,/logos/ridiselect.png,,4900,158
+치지직 티어1(팬),ENTERTAINMENT,/logos/chzzk.png,,4900,159
+치지직 티어2(형광팬),ENTERTAINMENT,/logos/chzzk.png,,14900,160
+SOOP 베이직,ENTERTAINMENT,/logos/soop.png,,4500,161
+SOOP 구독 플러스 Lv1,ENTERTAINMENT,/logos/soop.png,,9500,162
+Discord Nitro Basic,ENTERTAINMENT,/logos/discord.png,,3500,163
+Discord Nitro,ENTERTAINMENT,/logos/discord.png,,9800,164
+Apple Arcade,ENTERTAINMENT,/logos/apple-arcade.png,https://apps.apple.com/account/subscriptions,6500,165
+Google Play Pass,ENTERTAINMENT,/logos/google-play-pass.png,https://play.google.com/store/account/subscriptions,6500,166
+노벨피아 PLUS 멤버십,ENTERTAINMENT,/logos/novelpia.png,,14900,167
+제타패스,ENTERTAINMENT,/logos/zeta.png,,10900,168
+Google One Basic 100GB,ETC,/logos/google-one.png,https://one.google.com/settings,2400,169
+iCloud+ 50GB,ETC,/logos/icloud-plus.png,https://apps.apple.com/account/subscriptions,1100,170
+iCloud+ 200GB,ETC,/logos/icloud-plus.png,https://apps.apple.com/account/subscriptions,4400,171
+iCloud+ 2TB,ETC,/logos/icloud-plus.png,https://apps.apple.com/account/subscriptions,14000,172
+iCloud+ 6TB,ETC,/logos/icloud-plus.png,https://apps.apple.com/account/subscriptions,44000,173
+iCloud+ 12TB,ETC,/logos/icloud-plus.png,https://apps.apple.com/account/subscriptions,88000,174
+Apple One 개인,ETC,/logos/apple-one.png,https://apps.apple.com/account/subscriptions,14900,175
+Apple One 가족,ETC,/logos/apple-one.png,https://apps.apple.com/account/subscriptions,20900,176
+네이버 MYBOX 80GB,ETC,/logos/naver-mybox.png,,1650,177
+네이버 MYBOX 180GB,ETC,/logos/naver-mybox.png,,3300,178
+네이버 MYBOX 330GB,ETC,/logos/naver-mybox.png,,5500,179
+네이버 MYBOX 2TB,ETC,/logos/naver-mybox.png,,11000,180
+톡클라우드 30GB,ETC,/logos/talk-cloud.png,,2100,181
+톡클라우드 50GB,ETC,/logos/talk-cloud.png,,3100,182
+톡클라우드 200GB,ETC,/logos/talk-cloud.png,,5100,183
+톡클라우드 2TB,ETC,/logos/talk-cloud.png,,12000,184
+이모티콘 플러스,ETC,/logos/emoticon-plus.png,,3900,185
+Dropbox Plus,ETC,/logos/dropbox.png,https://www.dropbox.com/account/plan,16187,186
+Dropbox Standard,ETC,/logos/dropbox.png,https://www.dropbox.com/account/plan,24300,187
+Dropbox Advanced,ETC,/logos/dropbox.png,https://www.dropbox.com/account/plan,40500,188
+LinkedIn Premium Career,ETC,/logos/linkedin.png,,53987,189
+LinkedIn Premium Business,ETC,/logos/linkedin.png,,94487,190
+Calm Premium,ETC,/logos/calm.png,,19000,191
+마보,ETC,/logos/mabo.png,,5900,192
+스노우 VIP,ETC,/logos/snow.png,,11900,193
+에픽 PRO,ETC,/logos/epik.png,,10900,194
+콰트,ETC,/logos/quat.png,,34000,195

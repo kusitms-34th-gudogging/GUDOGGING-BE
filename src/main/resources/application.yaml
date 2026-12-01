@@ -17,6 +17,18 @@ spring:
         default_batch_fetch_size: 100
     hibernate:
       ddl-auto: update
+  servlet:
+    multipart:
+      # 스크린샷 구독 분석 (A-07): 1장당 10MB, 최대 5장. 기본값(1MB / 10MB)이면 여러 장 업로드가 실패한다
+      max-file-size: 10MB
+      max-request-size: 55MB
+  # 서비스 로고(static/logos) 등 정적 파일: 앱이 7일간 캐시
+  web:
+    resources:
+      cache:
+        cachecontrol:
+          max-age: 7d
+          cache-public: true
   data:
     redis:
       host: ${REDIS_HOST:localhost}
@@ -38,14 +50,34 @@ management:
     health:
       show-details: never
 
+# 스크린샷 구독 분석 OCR 서버 (AI_SERVER_GUIDE.md). API 키는 OCR 담당자에게 따로 받는다 — 커밋 금지
+ocr:
+  base-url: ${OCR_BASE_URL:http://localhost:18000}
+  api-key: ${OCR_API_KEY:}
+  connect-timeout: 2s
+  read-timeout: 15s
+
 google:
   client-ids: ${GOOGLE_CLIENT_IDS}
+  # Gmail 연동용 웹 애플리케이션 OAuth 클라이언트. 모바일 서버용 인증 코드는 redirect-uri가 빈 값
+  gmail:
+    client-id: ${GOOGLE_GMAIL_CLIENT_ID}
+    client-secret: ${GOOGLE_GMAIL_CLIENT_SECRET}
+    redirect-uri: ${GOOGLE_GMAIL_REDIRECT_URI:}
 
 apple:
   client-id: ${APPLE_CLIENT_ID}
   team-id: ${APPLE_TEAM_ID}
   key-id: ${APPLE_KEY_ID}
   private-key: ${APPLE_PRIVATE_KEY}
+
+# Gmail 결제 메일 분석 LLM. 비어 있으면 분석 API가 40806으로 실패한다 (배포는 가능)
+anthropic:
+  api-key: ${ANTHROPIC_API_KEY:}
+
+# FCM 서비스 계정 키 JSON을 Base64로 인코딩한 값. 비어 있으면 푸시를 실제로 보내지 않고 로그만 남긴다
+firebase:
+  credentials: ${FIREBASE_CREDENTIALS:}
 
 encryption:
   key: ${ENCRYPTION_KEY}
