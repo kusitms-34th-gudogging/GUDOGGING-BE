@@ -120,7 +120,7 @@ public class HomeUseCase {
      * 이번 결제 주기 점검 완료 = 가장 최근 점검의 점검 대상 결제일이 지금의 다음 결제일 (제출 때 그때 다음 결제일을 저장).
      */
     private boolean needsCheckup(Subscription subscription, SubscriptionCheck latestCheck, LocalDate today) {
-        return latestCheck == null || !latestCheck.getTargetBillingOn().equals(subscription.nextBillingOn(today));
+        return latestCheck == null || !latestCheck.isCurrentCycle(today);
     }
 
     /**

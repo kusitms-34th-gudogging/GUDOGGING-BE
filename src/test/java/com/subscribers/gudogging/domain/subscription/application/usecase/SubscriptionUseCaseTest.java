@@ -1517,6 +1517,36 @@ class SubscriptionUseCaseTest {
             assertThat(latestCheckup.memo()).isEqualTo("시즌 끝남");
             assertThat(latestCheckup.cancelReasons()).containsExactly(CancelReason.RARELY_USED, CancelReason.CUSTOM);
             assertThat(latestCheckup.cancelReasonText()).isEqualTo("보고 싶던 작품을 다 봐서 해지했어요.");
+            assertThat(response.checkedThisCycle()).isFalse();
+        }
+
+        @Test
+        @DisplayName("구독 중이고 최근 점검이 이번 결제 주기 점검이면 checkedThisCycle은 true, 지난 주기 점검이면 false다")
+        void returnsCheckedThisCycle() {
+            // given — 다음 결제일이 5일 뒤인 월 구독
+            ServiceCatalog netflix = service("넷플릭스", Category.VIDEO_OTT, "https://logo.example.com/netflix.png");
+            LocalDate nextBillingOn = today.plusDays(5);
+            Subscription subscription = activeFromCatalog(netflix, nextBillingOn, today.minusMonths(2));
+            givenSubscription(subscription);
+            SubscriptionCheck thisCycle = SubscriptionCheck.create(subscription, nextBillingOn, Category.VIDEO_OTT,
+                4, 4, 5, 87, CheckResultStage.KEEP_RECOMMENDED, null);
+            ReflectionTestUtils.setField(thisCycle, "createdAt", today.atStartOfDay());
+            SubscriptionCheck lastCycle = SubscriptionCheck.create(subscription, nextBillingOn.minusMonths(1),
+                Category.VIDEO_OTT, 4, 4, 5, 87, CheckResultStage.KEEP_RECOMMENDED, null);
+            ReflectionTestUtils.setField(lastCycle, "createdAt", today.minusMonths(1).atStartOfDay());
+            given(subscriptionCheckGetService.findChecksCreatedSince(subscription, periodFrom)).willReturn(List.of());
+            given(subscriptionCheckGetService.findLatestCheck(subscription))
+                .willReturn(Optional.of(thisCycle), Optional.of(lastCycle));
+
+            // when
+            SubscriptionDetailResponse checked = subscriptionUseCase.getSubscription(userId, subscription.getId(),
+                null);
+            SubscriptionDetailResponse notChecked = subscriptionUseCase.getSubscription(userId,
+                subscription.getId(), null);
+
+            // then
+            assertThat(checked.checkedThisCycle()).isTrue();
+            assertThat(notChecked.checkedThisCycle()).isFalse();
         }
 
         @Test
