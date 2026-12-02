@@ -152,6 +152,7 @@ public class CheckController {
               - monthlySaving (Long, nullable): 큰 숫자 금액. BENEFIT은 null
               - savingRate (Integer, nullable): 절약 막대 % (0~100). BENEFIT은 null
               - monthlyPrice (Integer, nullable): 아래 문구 상품 월 가격 (FIXED '월 N원에 이용', BENEFIT '요금제 월 N원'). MAX는 null
+              - purchaseUrl (String, nullable): 카드를 누르면 이동할 구매 페이지 링크. 없으면 null
             - mainFactor (String): USAGE / SATISFACTION / PLAN
             - categorySpending (Object): 같은 카테고리 지출
               - category (String): 카테고리

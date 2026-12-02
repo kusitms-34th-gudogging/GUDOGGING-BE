@@ -31,8 +31,8 @@ public class TsvBundleRepository implements BundleRepository {
     private static final String SEED_FILE = "seed/bundles_seed.tsv";
     private static final String HEADER = String.join("\t", "name", "recommend_type", "provider_type",
         "monthly_price", "condition", "tag1", "tag2", "fixed_services", "choice_a_services",
-        "choice_b_services", "applied_prices", "discounts");
-    private static final int COLUMN_COUNT = 12;
+        "choice_b_services", "applied_prices", "discounts", "purchase_url");
+    private static final int COLUMN_COUNT = 13;
     private static final String LIST_SEPARATOR = "\\|";
     private static final String KEY_VALUE_SEPARATOR = "=";
     private static final String PERCENT = "%";
@@ -89,7 +89,8 @@ public class TsvBundleRepository implements BundleRepository {
                 toList(columns[8]),
                 toList(columns[9]),
                 toAppliedPrices(columns[10]),
-                toDiscounts(columns[11])
+                toDiscounts(columns[11]),
+                emptyToNull(columns[12])
             );
         } catch (IllegalArgumentException e) {
             throw new IllegalStateException("번들 시드 TSV " + lineNumber + "행을 해석할 수 없습니다", e);
