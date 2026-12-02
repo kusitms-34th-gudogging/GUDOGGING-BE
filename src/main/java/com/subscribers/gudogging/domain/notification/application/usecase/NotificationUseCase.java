@@ -100,7 +100,7 @@ public class NotificationUseCase {
     }
 
     /**
-     * 매일 09:00 배치 — D-3 점검 알림(회원별 1건 묶음)과 D-1 결제 알림 · 해지 확인(구독마다 1건)을 저장하고 발송한다. 푸시 토큰이 있는 회원의 구독 중 구독만 대상.
+     * 매일 09:00 배치 — D-3 점검 알림 · D-1 결제 알림 · 해지 확인을 구독마다 1건씩 저장하고 발송한다. 푸시 토큰이 있는 회원의 구독 중 구독만 대상.
      */
     @Transactional
     public void sendScheduledNotifications(LocalDate today) {
@@ -129,8 +129,8 @@ public class NotificationUseCase {
     }
 
     /**
-     * subscriptions = 판단에 쓰는 회원들의 구독 중 구독 전체 (D-3 묶음 · 대표 구독 계산), triggers = 알림을 일으킬 수 있는 구독. D-3은 triggers 중 결제 3일 전
-     * 구독이 있는 회원만, D-1은 triggers 구독만 보낸다. 배치는 두 목록이 같다.
+     * subscriptions = 판단에 쓰는 회원들의 구독 중 구독 전체 (D-3 합계 계산), triggers = 알림을 일으킬 수 있는 구독. D-3 · D-1 모두 triggers 구독만 보낸다. 배치는 두
+     * 목록이 같다.
      */
     private void createAndSendNotifications(List<Subscription> subscriptions, List<Subscription> triggers,
                                             LocalDate today) {
@@ -149,8 +149,8 @@ public class NotificationUseCase {
         List<Notification> notifications = new ArrayList<>();
         subscriptions.stream()
             .collect(Collectors.groupingBy(Subscription::getUser, LinkedHashMap::new, Collectors.toList()))
-            .forEach((user, userSubscriptions) -> checkReminderOf(user, userSubscriptions, triggerIds, latestChecks,
-                sentKeys, today, sentAt).ifPresent(notifications::add));
+            .forEach((user, userSubscriptions) -> notifications.addAll(
+                checkRemindersOf(user, userSubscriptions, triggerIds, latestChecks, sentKeys, today, sentAt)));
         triggers.stream()
             .map(subscription -> billingReminderOf(subscription, latestChecks.get(subscription.getId()), sentKeys,
                 today, sentAt))
@@ -173,46 +173,46 @@ public class NotificationUseCase {
     }
 
     /**
-     * D-3 점검 알림 — 알림 설정 ON 회원의 '꾸준히 쓰는 구독 아님 · 이번 주기 점검 안 함' 구독 중 결제 3일 전 구독(triggerIds 안)이 있으면, 내일 ~ 7일 뒤 결제될 대상 구독을
-     * 묶어 1건. 대표 구독(금액이 가장 큰 구독) · 결제일 알림이 이미 있으면 보내지 않는다 (앞 묶음에 이미 들어간 구독).
+     * D-3 점검 알림 — 알림 설정 ON 회원의 '꾸준히 쓰는 구독 아님 · 이번 주기 점검 안 함' 구독 중 결제 3일 전 구독(triggerIds 안)마다 1건씩 보낸다. 제목의 서비스명 · 알림의
+     * 구독은 그 구독이고, 합계는 그 구독 결제일 포함 7일(결제일 ~ 결제일 + 6일) 결제 예정 구독을 더한다. 같은 (구독, 결제일) 알림이 이미 있으면 그 구독만 보내지 않는다.
      */
-    private Optional<Notification> checkReminderOf(User user, List<Subscription> userSubscriptions,
-                                                   Set<UUID> triggerIds, Map<UUID, SubscriptionCheck> latestChecks,
-                                                   Set<SentKey> sentKeys, LocalDate today, LocalDateTime sentAt) {
+    private List<Notification> checkRemindersOf(User user, List<Subscription> userSubscriptions,
+                                                Set<UUID> triggerIds, Map<UUID, SubscriptionCheck> latestChecks,
+                                                Set<SentKey> sentKeys, LocalDate today, LocalDateTime sentAt) {
         if (!user.isCheckNotificationEnabled()) {
-            return Optional.empty();
+            return List.of();
         }
-        LocalDate from = today.plusDays(1);
-        LocalDate to = today.plusDays(BUNDLE_DAYS);
         List<Subscription> targets = userSubscriptions.stream()
             .filter(subscription -> !subscription.isSteadyUse())
             .filter(subscription -> !isCheckedThisCycle(subscription, latestChecks.get(subscription.getId()), today))
             .toList();
-        boolean hasDueSubscription = targets.stream()
+        LocalDate billingOn = today.plusDays(CHECK_REMINDER_DAYS_BEFORE);
+        LocalDate to = billingOn.plusDays(BUNDLE_DAYS - 1);
+        List<Subscription> dueSubscriptions = targets.stream()
             .filter(subscription -> triggerIds.contains(subscription.getId()))
-            .anyMatch(subscription -> subscription.nextBillingOn(today)
-                .equals(today.plusDays(CHECK_REMINDER_DAYS_BEFORE)));
-        if (!hasDueSubscription) {
-            return Optional.empty();
-        }
-        List<Subscription> bundle = targets.stream()
-            .filter(subscription -> subscription.billingCycle().countBetween(from, to) > 0)
-            .sorted(Comparator.comparingInt(Subscription::getAmount).reversed()
-                .thenComparing(subscription -> subscription.nextBillingOn(from))
-                .thenComparing(Subscription::getName))
+            .filter(subscription -> subscription.nextBillingOn(today).equals(billingOn))
+            .filter(subscription -> !sentKeys.contains(
+                new SentKey(subscription.getId(), NotificationType.CHECK_REMINDER, billingOn)))
             .toList();
-        Subscription main = bundle.get(0);
-        LocalDate mainBillingOn = main.nextBillingOn(from);
-        if (sentKeys.contains(new SentKey(main.getId(), NotificationType.CHECK_REMINDER, mainBillingOn))) {
-            return Optional.empty();
+        if (dueSubscriptions.isEmpty()) {
+            return List.of();
         }
+        // 3일 전 구독은 결제일이 모두 같아 합계 · 묶음 건수가 같다 (그 구독 자신 포함)
+        List<Subscription> bundle = targets.stream()
+            .filter(subscription -> subscription.billingCycle().countBetween(billingOn, to) > 0)
+            .toList();
         long totalAmount = bundle.stream()
-            .mapToLong(subscription -> subscription.billingCycle().countBetween(from, to) * subscription.getAmount())
+            .mapToLong(subscription -> subscription.billingCycle().countBetween(billingOn, to)
+                * subscription.getAmount())
             .sum();
-        NotificationContent content = NotificationContent.checkReminder(main.getName(), bundle.size() - 1,
-            totalAmount);
-        return Optional.of(Notification.create(user, main, NotificationType.CHECK_REMINDER, mainBillingOn,
-            content.title(), content.body(), sentAt));
+        return dueSubscriptions.stream()
+            .map(subscription -> {
+                NotificationContent content = NotificationContent.checkReminder(subscription.getName(),
+                    bundle.size() - 1, totalAmount);
+                return Notification.create(user, subscription, NotificationType.CHECK_REMINDER, billingOn,
+                    content.title(), content.body(), sentAt);
+            })
+            .toList();
     }
 
     /**

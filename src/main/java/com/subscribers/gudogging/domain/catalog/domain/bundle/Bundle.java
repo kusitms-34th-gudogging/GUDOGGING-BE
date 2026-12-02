@@ -10,6 +10,7 @@ import java.util.Map;
  *
  * @param monthlyPrice   상품 월 가격 (카드는 null)
  * @param appliedPrices  요금제별로 상품 가격이 다른 경우 요금제 이름 → 월 금액
+ * @param purchaseUrl    구매 페이지 링크 (시트 '구매 링크', 없으면 null)
  */
 public record Bundle(
     String name,
@@ -23,7 +24,8 @@ public record Bundle(
     List<String> choiceAServices,
     List<String> choiceBServices,
     Map<String, Integer> appliedPrices,
-    List<BundleDiscount> discounts
+    List<BundleDiscount> discounts,
+    String purchaseUrl
 ) {
 
     public Bundle {

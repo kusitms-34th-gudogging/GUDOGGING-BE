@@ -1,6 +1,6 @@
 # Feature Specification
 # Status: Implemented
-# Last Updated: 2026-11-21
+# Last Updated: 2026-12-02 (구매 링크 추가)
 
 meta:
   id: CATALOG-003
@@ -13,6 +13,7 @@ meta:
   sources:
     - "구글 시트 '서비스 DB' > '번들 상품 목록' 탭 (260행, 2026-11-21 21:40 다운로드)"
     - "기획 답변 (2026-11-21), 화면설계서 CHK-008 설명 4번"
+    - "기획 요청 (2026-12-02): 시트 '번들 상품 목록' > '구매 링크' 칸 — 번들 추천 카드를 누르면 구매 페이지로 이동 (프론트 KAN-95와 짝)"
 
 overview:
   summary: >
@@ -38,6 +39,7 @@ technical_spec:
       - "choice_a_services · choice_b_services: 택1 그룹 A · B (| 구분)"
       - "applied_prices: 서비스별 적용가 '서비스명=금액' (| 구분) — 요금제별로 상품 가격이 다른 상품 6개"
       - "discounts: 카드 할인 'ALL=30%' / 'A=50%|B=3000' / 'FIXED=10%|A=50%' / 'PRODUCTIVITY_AI=10%|SHOPPING_DELIVERY=50%' (금액은 원, %는 할인율)"
+      - "purchase_url: 구매 페이지 링크 (시트 '구매 링크', 빈 값 가능) — 맨 끝 칸에 추가 (2026-12-02)"
     conversion_rules:
       fixed_max: "고정 포함 · 택1 A/B 칸을 그대로 사용"
       benefit: "통신 요금제는 그룹 칸이 비어 있으므로 '포함된 서비스' 칸의 이름 중 서비스 목록에 있는 것을 fixed_services로 사용 (146개 중 130개 연결, 16개는 연결 서비스 없음 → 추천 후보가 되지 않음)"
@@ -46,10 +48,11 @@ technical_spec:
         '30%' · '10,000원' → ALL, 'A 50% / B 3,000원' → A · B 그룹, '고정 10% / A 50%' → FIXED · A,
         'AI 10% / 멤버십 50%' → 카테고리 PRODUCTIVITY_AI · SHOPPING_DELIVERY
       unknown_service: "서비스 목록에 없는 포함 서비스(모아진 · 교보문고 sam · 라이너 · 키네마스터 등)는 그대로 두고 계산에서 0원 (기획 규칙)"
+      purchase_url: "시트 '구매 링크' 값을 그대로 (앞뒤 공백 제거). 빈 칸은 빈 값 → null"
     script: "변환 스크립트는 레포에 두지 않음 (시트 변경 시 같은 규칙으로 다시 변환)"
 
   model:
-    Bundle: "record — name, recommendType, providerType, Integer monthlyPrice, condition, tag1, tag2, List<String> fixedServices, choiceAServices, choiceBServices, Map<String,Integer> appliedPrices, List<BundleDiscount> discounts"
+    Bundle: "record — name, recommendType, providerType, Integer monthlyPrice, condition, tag1, tag2, List<String> fixedServices, choiceAServices, choiceBServices, Map<String,Integer> appliedPrices, List<BundleDiscount> discounts, String purchaseUrl(nullable, 2026-12-02 추가)"
     BundleDiscount: "record — target(BundleDiscountTarget: ALL / FIXED / A / B / CATEGORY), Category category(CATEGORY일 때), Integer percent, Integer amount (둘 중 하나)"
     enums: "BundleRecommendType(FIXED, MAX, BENEFIT, EXCLUDED), BundleProviderType(PLATFORM, TELECOM, CARD), BundleDiscountTarget"
     method: "Bundle.includes(serviceName): 고정 · 택1 A · 택1 B 중 하나라도 같은 이름이면 true / Bundle.includesSummary(): 카드 '포함 내용' 한 줄 자동 생성 (CHECK-005)"
@@ -57,10 +60,10 @@ technical_spec:
   loading:
     repository: "BundleRepository (interface, domain/catalog/domain/repository) — findAll()"
     impl: "TsvBundleRepository (domain/catalog/infrastructure, @Repository) — 앱 시작 시(생성자) TSV를 읽어 불변 리스트로 보관"
-    validation: "헤더 · 칸 개수 · enum · 숫자 형식이 틀리면 앱 시작 실패 (서비스 시드와 같은 방식)"
+    validation: "헤더 · 칸 개수 · enum · 숫자 형식이 틀리면 앱 시작 실패 (서비스 시드와 같은 방식). 2026-12-02: 헤더 끝에 purchase_url, 칸 수 12 → 13"
     service: "BundleGetService.findBundlesIncluding(serviceName): EXCLUDED 제외, includes(serviceName)인 상품 — CHECK-005에서 사용"
 
-  db: "변경 없음 (테이블 · 마이그레이션 없음)"
+  db: "변경 없음 (테이블 · 마이그레이션 없음). 구매 링크도 TSV 칸으로 추가 — 요청 문구의 '번들 테이블 칼럼'은 TSV 칸을 뜻함 (2026-12-02)"
 
 package_structure:
   base: "com.subscribers.gudogging"
@@ -71,6 +74,7 @@ package_structure:
     - "domain/catalog/domain/repository/BundleRepository.java (신규)"
     - "domain/catalog/infrastructure/TsvBundleRepository.java (신규)"
     - "domain/catalog/domain/service/BundleGetService.java (신규)"
+    - "[2026-12-02 구매 링크] seed/bundles_seed.tsv (수정 — purchase_url 칸 추가, 시트 값 반영) · Bundle.java (수정 — purchaseUrl) · TsvBundleRepository.java (수정 — 헤더 · 칸 수 · 파싱) · .claude/references/data-model/domains/catalog/bundle.yaml (수정)"
 
 testing_strategy:
   note: >
@@ -83,3 +87,6 @@ notes:
   - "[결정] 카드 할인 문구는 위 규칙으로 구조화 (11개 전부 해석 가능)"
   - "[확인 필요] '쿠팡 와우 멤버십'은 FIXED인데 포함 서비스 칸이 비어 있어 후보가 되지 않음"
   - "[다음] CHECK-005: 점검 결과 bundles · maxMonthlySaving 계산 + 응답 필드 변경"
+  - "[변경 2026-12-02] 구매 링크 칸 추가 — 새 스펙 대신 이 문서 수정 (새 API 없음, 데이터 칸 하나 추가). 응답 반영은 CHECK-005"
+  - "[반영 2026-12-02] 시트 '구매 링크' 260행 전부 TSV에 반영 (시트와 상품명 · 순서 일치 확인, 고유 링크 92개 접속 확인)"
+  - "[확인 필요] 링크 품질 — T우주 2개(sktuniverse.co.kr 접속 불가), 카카오멤버십(카카오 회사 소개 페이지), Triple in LOCA(LG U+ 매거진 기사), 토스프라임 · U+ VIP 유독 추가 할인(EXCLUDED라 노출 안 됨). 메인 페이지만 있는 상품 23개 — 기획에 전달"
