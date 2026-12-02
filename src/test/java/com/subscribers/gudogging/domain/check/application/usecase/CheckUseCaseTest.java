@@ -2,6 +2,7 @@ package com.subscribers.gudogging.domain.check.application.usecase;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.tuple;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.Mockito.never;
@@ -1173,7 +1174,7 @@ class CheckUseCaseTest {
                               List<String> fixed, List<String> choiceA, List<String> choiceB,
                               Map<String, Integer> appliedPrices, List<BundleDiscount> discounts) {
             return new Bundle(name, type, provider, price, null, name + " 태그1", name + " 태그2",
-                fixed, choiceA, choiceB, appliedPrices, discounts);
+                fixed, choiceA, choiceB, appliedPrices, discounts, null);
         }
 
         private Bundle fixed(String name, BundleProviderType provider, int price, List<String> fixed) {
@@ -1408,6 +1409,27 @@ class CheckUseCaseTest {
             // then — 통신사 3개 중 큰 2개, 플랫폼, 카드 → 4개에서 끝 (요금제는 통신사 2개 제한 · 4개 제한으로 빠짐)
             assertThat(bundles).extracting(CheckupBundleResponse::name)
                 .containsExactly("통신 결합 5,000", "통신 결합 3,500", "플랫폼 결합 500", "카드 10%");
+        }
+
+        @Test
+        @DisplayName("번들에 구매 링크가 있으면 purchaseUrl로 반환하고, 없으면 null로 반환한다")
+        void returnsPurchaseUrl() {
+            // given — 링크 있는 상품(절약 5,000) · 링크 없는 상품(절약 1,000)
+            Subscription netflix = plan("Netflix 스탠다드", Category.VIDEO_OTT, 13500);
+            Bundle withUrl = new Bundle("링크 있는 결합", BundleRecommendType.FIXED, BundleProviderType.TELECOM, 8500,
+                null, null, null, List.of("Netflix 스탠다드"), List.of(), List.of(), Map.of(), List.of(),
+                "https://example.com/bundle");
+            Bundle withoutUrl = fixed("링크 없는 결합", BundleProviderType.PLATFORM, 12500, List.of("Netflix 스탠다드"));
+
+            // when
+            List<CheckupBundleResponse> bundles = bundlesOf(netflix, List.of(withUrl, withoutUrl), netflix);
+
+            // then
+            assertThat(bundles).extracting(CheckupBundleResponse::name, CheckupBundleResponse::purchaseUrl)
+                .containsExactly(
+                    tuple("링크 있는 결합", "https://example.com/bundle"),
+                    tuple("링크 없는 결합", null)
+                );
         }
 
         @Test
