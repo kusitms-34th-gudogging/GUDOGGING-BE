@@ -147,6 +147,7 @@ public class SubscriptionController {
               - memo (String, nullable): 메모
               - cancelReasons (List): K-90에서 고른 해지 이유 코드 (RARELY_USED, PRICE_BURDEN, LACKING, SWITCHING, GOAL_ACHIEVED, CUSTOM — K-90 순서). 없으면 빈 배열. 문구는 앱에서 카테고리별로 표시
               - cancelReasonText (String, nullable): 직접 입력한 해지 이유
+            - checkedThisCycle (Boolean): 이번 결제 주기 점검 여부. 구독 중이고 latestCheckup이 이번 결제 주기(다음 결제일 전) 점검이면 true. true면 '점검 결과' 버튼에 latestCheckup.checkupId 사용, 다음 결제일이 지나면 false
             - pastCheckups (List): 이번 달 포함 최근 3개월 점검 기록 (최신순, 없으면 빈 배열)
               - checkedAt (String) · usageAnswer · satisfactionAnswer · planAnswer (String) · decision (String, nullable)
             - pastCheckupAverage (Object, nullable): 최근 3개월 점검 평균. 기간 안 점검이 없으면 null
