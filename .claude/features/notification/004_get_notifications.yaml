@@ -1,6 +1,6 @@
 # Feature Specification
 # Status: Implemented
-# Last Updated: 2026-11-21
+# Last Updated: 2026-12-02
 
 meta:
   id: NOTIFICATION-004
@@ -23,7 +23,7 @@ overview:
     so that 놓친 결제 알림을 확인하고 해당 구독으로 이동할 수 있다.
   goals:
     - 최근 30일 · 삭제 제외 알림을 sent_at 최신순으로 반환
-    - 서비스 로고 URL (직접 입력 구독 null, 묶음 알림은 금액이 가장 큰 구독 = 저장된 구독의 로고)
+    - 서비스 로고 URL (직접 입력 구독 null, 알림에 저장된 구독 = 그 알림의 구독의 로고)
 
 technical_spec:
   api:
@@ -44,7 +44,7 @@ technical_spec:
           - "notifications[].notificationId (UUID)"
           - "notifications[].type (NotificationType): CHECK_REMINDER / BILLING_REMINDER / CANCEL_CONFIRM — 화면에 표시하지 않고 탭 시 이동 분기에만 사용"
           - "notifications[].title (String) / body (String): 받은 푸시 문구 그대로"
-          - "notifications[].subscriptionId (UUID): 이동할 구독 (묶음이면 금액이 가장 큰 구독)"
+          - "notifications[].subscriptionId (UUID): 이동할 구독 (그 알림의 구독. 제목에 '외 N건'이 있어도 제목의 서비스명 구독)"
           - "notifications[].logoUrl (String, nullable): 저장된 구독의 서비스 로고. 직접 입력 구독이면 null"
           - "notifications[].sentAt (LocalDateTime): 발송 시각"
           - "notifications[].read (boolean): 읽음 여부"
@@ -71,7 +71,7 @@ technical_spec:
   rules:
     range: "회원 본인 · deleted = false · sent_at >= now − 30일 (NotificationGetService.RETENTION_DAYS 재사용 — 홈 hasUnreadNotification과 같은 조건)"
     order: "sent_at 내림차순"
-    logo: "notification.subscription.serviceCatalog.logoUrl, serviceCatalog가 없으면(직접 입력) null. 묶음 알림은 발송 때 금액이 가장 큰 구독을 저장하므로 별도 계산 없음"
+    logo: "notification.subscription.serviceCatalog.logoUrl, serviceCatalog가 없으면(직접 입력) null. 알림은 발송 때 그 알림의 구독을 저장하므로 별도 계산 없음 (2026-12-02: D-3도 구독마다 1건이라 묶음 대표 개념 없음)"
     deleted_subscription: "구독 삭제 · 회원 탈퇴 때 알림도 Soft Delete되므로(기존 구현) 목록에 나오지 않음"
     no_type_tag: "종류 태그 문구(결제 3일 전 등)는 내려주지 않음 (노션 명세, 2026-11-21 합의)"
 
