@@ -1,5 +1,5 @@
 # Bundle (Reference Data — DB 테이블 없음)
-# Last Updated: 2026-11-21 (CATALOG-003)
+# Last Updated: 2026-12-02 (CATALOG-003, 구매 링크 추가)
 # Source: 구글 시트 '서비스 DB' > '번들 상품 목록', 화면설계서 CHK-008 설명 4번
 
 entity: BUNDLE
@@ -23,6 +23,7 @@ columns:
   - choice_b_services: "택1 그룹 B"
   - applied_prices: "서비스별 적용가 '요금제=월 금액' (| 구분)"
   - discounts: "카드 할인 'ALL=30%' / 'A=50%|B=3000' / 'FIXED=10%|A=50%' / '{Category}=10%' — %는 할인율, 숫자만은 할인액(원)"
+  - purchase_url: "구매 페이지 링크 (시트 '구매 링크', 빈 값이면 null) — 점검 결과 bundles[].purchaseUrl (CHECK-005, 2026-12-02)"
 
 conversion_rules:
   - "통신 요금제(BENEFIT)는 그룹 칸이 비어 있어 '포함된 서비스' 칸으로 연결 (146개 중 130개, 나머지 16개는 연결 서비스 없음 → 후보 아님)"
