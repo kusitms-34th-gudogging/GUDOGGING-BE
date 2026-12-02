@@ -297,6 +297,21 @@ class CheckUseCaseTest {
         }
 
         @Test
+        @DisplayName("이번 결제 주기에 이미 점검했으면 CHECKUP_ALREADY_DONE 예외를 던진다")
+        void throwsWhenCheckedThisCycle() {
+            // given — 최근 점검의 점검 대상 결제일 = 지금의 다음 결제일
+            Subscription subscription = fromCatalog("넷플릭스", Category.VIDEO_OTT, 13500, BillingCycleUnit.MONTH);
+            SubscriptionCheck latestCheck = SubscriptionCheck.create(subscription, nextBillingDate,
+                Category.VIDEO_OTT, 4, 4, 5, 87, CheckResultStage.KEEP_RECOMMENDED, null);
+
+            // when & then
+            assertThatThrownBy(() -> formOf(subscription, latestCheck))
+                .isInstanceOf(ApplicationException.class)
+                .extracting(e -> ((ApplicationException) e).getErrorCode())
+                .isEqualTo(CheckErrorCode.CHECKUP_ALREADY_DONE);
+        }
+
+        @Test
         @DisplayName("점검 기록이 없으면 lastMemo는 null이다")
         void returnsNullLastMemoWithoutCheck() {
             // given
@@ -622,6 +637,40 @@ class CheckUseCaseTest {
                 .extracting(e -> ((ApplicationException) e).getErrorCode())
                 .isEqualTo(CheckErrorCode.INVALID_CHECKUP_ANSWERS);
             verify(subscriptionCheckCreateService, never()).createCheck(any());
+        }
+
+        @Test
+        @DisplayName("이번 결제 주기에 이미 점검했으면 CHECKUP_ALREADY_DONE 예외를 던지고 저장하지 않는다")
+        void throwsWhenCheckedThisCycle() {
+            // given — 최근 점검의 점검 대상 결제일 = 지금의 다음 결제일
+            Subscription subscription = netflix();
+            givenSubscription(subscription);
+            given(subscriptionCheckGetService.findLatestCheck(subscription)).willReturn(Optional.of(
+                SubscriptionCheck.create(subscription, nextBillingDate, Category.VIDEO_OTT, 4, 4, 5, 87,
+                    CheckResultStage.KEEP_RECOMMENDED, null)));
+
+            // when & then
+            assertThatThrownBy(() -> checkUseCase.submitCheckup(userId, subscription.getId(), request(4, 5, 5, null)))
+                .isInstanceOf(ApplicationException.class)
+                .extracting(e -> ((ApplicationException) e).getErrorCode())
+                .isEqualTo(CheckErrorCode.CHECKUP_ALREADY_DONE);
+            verifyNoInteractions(subscriptionCheckCreateService);
+        }
+
+        @Test
+        @DisplayName("지난 결제 주기에 점검했으면 이번 주기 점검으로 저장한다")
+        void savesWhenCheckedLastCycle() {
+            // given — 최근 점검의 점검 대상 결제일이 지난 결제일(다음 결제일이 지나 새 주기)
+            Subscription subscription = netflix();
+            given(subscriptionCheckGetService.findLatestCheck(subscription)).willReturn(Optional.of(
+                SubscriptionCheck.create(subscription, nextBillingDate.minusMonths(1), Category.VIDEO_OTT, 4, 4, 5,
+                    87, CheckResultStage.KEEP_RECOMMENDED, null)));
+
+            // when
+            SubscriptionCheck saved = submit(subscription, request(4, 5, 5, null));
+
+            // then
+            assertThat(saved.getTargetBillingOn()).isEqualTo(nextBillingDate);
         }
 
         @Test

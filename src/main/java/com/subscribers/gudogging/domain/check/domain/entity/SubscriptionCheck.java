@@ -93,6 +93,13 @@ public class SubscriptionCheck extends BaseEntity {
             usageScore, satisfactionScore, planScore, scorePercent, stage, memo, null, null, null);
     }
 
+    /**
+     * 이번 결제 주기 점검인지 — 점검 대상 결제일이 지금의 다음 결제일과 같으면 이번 주기 점검이다. 다음 결제일이 지나면 false가 된다.
+     */
+    public boolean isCurrentCycle(LocalDate today) {
+        return targetBillingOn.equals(subscription.nextBillingOn(today));
+    }
+
     public void keep(LocalDateTime decidedAt) {
         this.decision = CheckDecision.KEEP;
         this.cancelReasonText = null;

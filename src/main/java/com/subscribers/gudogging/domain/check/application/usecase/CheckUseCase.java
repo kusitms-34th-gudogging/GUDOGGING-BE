@@ -9,6 +9,7 @@ import com.subscribers.gudogging.domain.check.application.dto.response.CheckupFo
 import com.subscribers.gudogging.domain.check.application.dto.response.CheckupResultResponse;
 import com.subscribers.gudogging.domain.check.application.dto.response.CheckupSubmissionResponse;
 import com.subscribers.gudogging.domain.check.application.exception.CheckSubscriptionNotActiveException;
+import com.subscribers.gudogging.domain.check.application.exception.CheckupAlreadyDoneException;
 import com.subscribers.gudogging.domain.check.application.exception.CheckupNotFoundException;
 import com.subscribers.gudogging.domain.check.application.exception.InvalidCheckupAnswersException;
 import com.subscribers.gudogging.domain.check.domain.bundle.BundleRecommendation;
@@ -60,29 +61,34 @@ public class CheckUseCase {
 
     /**
      * 구독 카테고리에 맞는 점검 문항 3개와 지난 메모를 조회한다 (K-11~K-70). 구독 종료 구독은 점검할 수 없고, 꾸준히 쓰는 구독은 직접 점검할 수 있다.
+     * 이번 결제 주기에 이미 점검한 구독은 점검할 수 없다.
      */
     public CheckupFormResponse getCheckupForm(UUID userId, UUID subscriptionId) {
         Subscription subscription = findActiveSubscription(userId, subscriptionId);
+        LocalDate today = LocalDate.now();
 
         SubscriptionCheck latestCheck = subscriptionCheckGetService.findLatestCheck(subscription).orElse(null);
-        return CheckupFormResponse.of(subscription, latestCheck, LocalDate.now());
+        validateNotCheckedThisCycle(latestCheck, today);
+        return CheckupFormResponse.of(subscription, latestCheck, today);
     }
 
     /**
      * 점검 응답 · 메모를 저장하고 활용도 · 단계를 계산해 함께 저장한다 (K-70 → K-80). 점검 대상 결제일(이번 다음 결제일)을 저장해 이번 결제 주기 점검 완료를 표시한다.
-     * 같은 주기에 다시 제출하면 새 점검으로 쌓인다.
+     * 결제 주기당 1번만 점검할 수 있다 — 이번 주기에 이미 점검했으면 막고, 다음 결제일이 지나면 다시 점검할 수 있다.
      */
     @Transactional
     public CheckupSubmissionResponse submitCheckup(UUID userId, UUID subscriptionId, SubmitCheckupRequest request) {
         Subscription subscription = findActiveSubscription(userId, subscriptionId);
         Map<CheckupQuestionType, Integer> scores = scoresByType(request);
+        LocalDate today = LocalDate.now();
+        validateNotCheckedThisCycle(subscriptionCheckGetService.findLatestCheck(subscription).orElse(null), today);
 
         int usageScore = scores.get(CheckupQuestionType.USAGE);
         int satisfactionScore = scores.get(CheckupQuestionType.SATISFACTION);
         int planScore = scores.get(CheckupQuestionType.PLAN);
         int scorePercent = CheckScore.percentOf(usageScore, satisfactionScore, planScore);
         SubscriptionCheck subscriptionCheck = SubscriptionCheck.create(subscription,
-            subscription.nextBillingOn(LocalDate.now()), subscription.getCategory(), usageScore, satisfactionScore,
+            subscription.nextBillingOn(today), subscription.getCategory(), usageScore, satisfactionScore,
             planScore, scorePercent, CheckResultStage.of(scorePercent), memoOf(request.memo()));
 
         SubscriptionCheck saved = subscriptionCheckCreateService.createCheck(subscriptionCheck);
@@ -219,5 +225,11 @@ public class CheckUseCase {
             return null;
         }
         return memo.strip();
+    }
+
+    private void validateNotCheckedThisCycle(SubscriptionCheck latestCheck, LocalDate today) {
+        if (latestCheck != null && latestCheck.isCurrentCycle(today)) {
+            throw new CheckupAlreadyDoneException();
+        }
     }
 }
