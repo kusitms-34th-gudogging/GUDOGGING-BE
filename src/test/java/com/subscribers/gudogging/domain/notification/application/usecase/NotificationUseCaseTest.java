@@ -402,7 +402,7 @@ class NotificationUseCaseTest {
         }
     }
 
-    // 11/4(수) 09:00 배치 — D-3 = 11/7, 내일 ~ 7일 뒤 = 11/5 ~ 11/11, D-1 = 11/5
+    // 11/4(수) 09:00 배치 — D-3 = 11/7, D-3 합계 기간(결제일 포함 7일) = 11/7 ~ 11/13, D-1 = 11/5
     private final LocalDate today = LocalDate.of(2026, 11, 4);
 
     private User pushUser(boolean checkNotificationEnabled) {
@@ -470,9 +470,9 @@ class NotificationUseCaseTest {
         }
 
         @Test
-        @DisplayName("D-3: 결제 3일 전 구독이 있으면 7일 안 결제 구독을 묶어 금액이 가장 큰 구독 기준으로 1건 보낸다")
+        @DisplayName("D-3: 결제 3일 전 구독이 있으면 그 구독 결제일 포함 7일 안 결제 구독을 묶어 그 구독 기준으로 보낸다")
         void sendsBundledCheckReminder() {
-            // given
+            // given — 웨이브만 11/7(3일 뒤), 티빙 11/8 · 넷플릭스 11/10은 합계에만 포함, 유튜브 11/20은 기간 밖
             User user = pushUser(true);
             Subscription wavve = subscription(user, "웨이브", 7900, LocalDate.of(2026, 10, 7));
             Subscription tving = subscription(user, "티빙", 9500, LocalDate.of(2026, 10, 8));
@@ -489,10 +489,57 @@ class NotificationUseCaseTest {
             assertThat(saved).hasSize(1);
             Notification notification = saved.get(0);
             assertThat(notification.getType()).isEqualTo(NotificationType.CHECK_REMINDER);
-            assertThat(notification.getSubscription()).isEqualTo(netflix);
-            assertThat(notification.getTargetBillingOn()).isEqualTo(LocalDate.of(2026, 11, 10));
-            assertThat(notification.getTitle()).isEqualTo("넷플릭스 외 2건, 34,400원 결제 예정");
+            assertThat(notification.getSubscription()).isEqualTo(wavve);
+            assertThat(notification.getTargetBillingOn()).isEqualTo(LocalDate.of(2026, 11, 7));
+            assertThat(notification.getTitle()).isEqualTo("웨이브 외 2건, 34,400원 결제 예정");
             assertThat(notification.getBody()).isEqualTo("7일 안에 빠져나갈 구독료를 확인하세요.");
+        }
+
+        @Test
+        @DisplayName("D-3: 같은 날 결제 3일 전인 구독이 여러 개면 구독마다 1건씩 보낸다")
+        void sendsCheckReminderPerDueSubscription() {
+            // given — 웨이브 · 티빙 모두 11/7, 넷플릭스 11/10은 합계에만 포함
+            User user = pushUser(true);
+            Subscription wavve = subscription(user, "웨이브", 7900, LocalDate.of(2026, 10, 7));
+            Subscription tving = subscription(user, "티빙", 9500, LocalDate.of(2026, 10, 7));
+            Subscription netflix = subscription(user, "넷플릭스", 17000, LocalDate.of(2026, 10, 10));
+            givenBatch(List.of(wavve, tving, netflix), List.of(), List.of());
+            givenSaved();
+
+            // when
+            notificationUseCase.sendScheduledNotifications(today);
+
+            // then — 합계 · 건수는 같고 구독 · 서비스명만 다르다
+            List<Notification> saved = savedNotifications();
+            assertThat(saved).hasSize(2);
+            assertThat(saved).extracting(Notification::getSubscription).containsExactly(wavve, tving);
+            assertThat(saved).extracting(Notification::getType)
+                .containsOnly(NotificationType.CHECK_REMINDER);
+            assertThat(saved).extracting(Notification::getTargetBillingOn)
+                .containsOnly(LocalDate.of(2026, 11, 7));
+            assertThat(saved).extracting(Notification::getTitle)
+                .containsExactly("웨이브 외 2건, 34,400원 결제 예정", "티빙 외 2건, 34,400원 결제 예정");
+        }
+
+        @Test
+        @DisplayName("D-3: 합계는 결제일 당일부터 결제일 + 6일까지 — 결제일 이전과 +7일째 결제는 뺀다")
+        void sumsOnlyFromBillingDayForSevenDays() {
+            // given — 웨이브 11/7(D-3), 11/6(결제일 전)과 11/14(+7일째)는 제외, 11/13(+6일째)은 포함
+            User user = pushUser(true);
+            Subscription wavve = subscription(user, "웨이브", 7900, LocalDate.of(2026, 10, 7));
+            Subscription before = subscription(user, "이전", 3000, LocalDate.of(2026, 10, 6));
+            Subscription lastDay = subscription(user, "마지막날", 1000, LocalDate.of(2026, 10, 13));
+            Subscription after = subscription(user, "이후", 2000, LocalDate.of(2026, 10, 14));
+            givenBatch(List.of(wavve, before, lastDay, after), List.of(), List.of());
+            givenSaved();
+
+            // when
+            notificationUseCase.sendScheduledNotifications(today);
+
+            // then
+            assertThat(savedNotifications()).singleElement()
+                .extracting(Notification::getTitle)
+                .isEqualTo("웨이브 외 1건, 8,900원 결제 예정");
         }
 
         @Test
@@ -570,7 +617,7 @@ class NotificationUseCaseTest {
         @Test
         @DisplayName("D-3: 7일 안에 여러 번 결제되는 구독은 횟수만큼 합계에 더한다")
         void sumsRepeatedBillingsInWindow() {
-            // given — 매일 1,000원 → 11/5 ~ 11/11 7번
+            // given — 매일 1,000원 → 11/7 ~ 11/13 7번
             User user = pushUser(true);
             Subscription wavve = subscription(user, "웨이브", 7900, LocalDate.of(2026, 10, 7));
             Subscription daily = subscription(user, "데일리", 1000, 1, BillingCycleUnit.DAY, LocalDate.of(2026, 11, 1));
@@ -589,14 +636,35 @@ class NotificationUseCaseTest {
         }
 
         @Test
-        @DisplayName("D-3: 같은 대표 구독 · 결제일 알림이 이미 있으면 그 회원은 보내지 않는다")
-        void skipsWhenSameMainAlreadySent() {
-            // given — 어제(11/3)는 웨이브(11/6) 때문에 '넷플릭스 · 11/10'으로 보냄, 오늘은 티빙(11/7)이 D-3
+        @DisplayName("D-3: 같은 구독 · 결제일 알림이 이미 있으면 그 구독만 보내지 않고 다른 구독은 보낸다")
+        void skipsOnlySubscriptionAlreadySent() {
+            // given — 웨이브 · 티빙 모두 11/7(D-3), 웨이브는 이미 보냄
             User user = pushUser(true);
+            Subscription wavve = subscription(user, "웨이브", 7900, LocalDate.of(2026, 10, 7));
             Subscription tving = subscription(user, "티빙", 9500, LocalDate.of(2026, 10, 7));
-            Subscription netflix = subscription(user, "넷플릭스", 17000, LocalDate.of(2026, 10, 10));
-            givenBatch(List.of(tving, netflix), List.of(),
-                List.of(sent(netflix, NotificationType.CHECK_REMINDER, LocalDate.of(2026, 11, 10))));
+            givenBatch(List.of(wavve, tving), List.of(),
+                List.of(sent(wavve, NotificationType.CHECK_REMINDER, LocalDate.of(2026, 11, 7))));
+            givenSaved();
+
+            // when
+            notificationUseCase.sendScheduledNotifications(today);
+
+            // then
+            assertThat(savedNotifications()).singleElement()
+                .satisfies(notification -> {
+                    assertThat(notification.getSubscription()).isEqualTo(tving);
+                    assertThat(notification.getTitle()).isEqualTo("티빙 외 1건, 17,400원 결제 예정");
+                });
+        }
+
+        @Test
+        @DisplayName("D-3: 모든 3일 전 구독의 알림이 이미 있으면 보내지 않는다")
+        void skipsWhenAllDueSubscriptionsAlreadySent() {
+            // given
+            User user = pushUser(true);
+            Subscription wavve = subscription(user, "웨이브", 7900, LocalDate.of(2026, 10, 7));
+            givenBatch(List.of(wavve), List.of(),
+                List.of(sent(wavve, NotificationType.CHECK_REMINDER, LocalDate.of(2026, 11, 7))));
 
             // when
             notificationUseCase.sendScheduledNotifications(today);
@@ -803,7 +871,7 @@ class NotificationUseCaseTest {
         }
 
         @Test
-        @DisplayName("D-3: 등록한 구독이 결제 3일 전이면 회원의 7일 안 결제 구독을 묶어 1건 보낸다")
+        @DisplayName("D-3: 등록한 구독이 결제 3일 전이면 그 구독 기준으로 결제일 포함 7일 합계를 보낸다")
         void sendsBundledCheckReminderWhenChangedSubscriptionIsDue() {
             // given — 새로 등록한 웨이브가 11/7(3일 뒤), 기존 넷플릭스가 11/10
             User user = pushUser(true);
@@ -818,9 +886,9 @@ class NotificationUseCaseTest {
             // then
             assertThat(savedNotifications()).singleElement().satisfies(notification -> {
                 assertThat(notification.getType()).isEqualTo(NotificationType.CHECK_REMINDER);
-                assertThat(notification.getSubscription()).isEqualTo(netflix);
-                assertThat(notification.getTargetBillingOn()).isEqualTo(LocalDate.of(2026, 11, 10));
-                assertThat(notification.getTitle()).isEqualTo("넷플릭스 외 1건, 24,900원 결제 예정");
+                assertThat(notification.getSubscription()).isEqualTo(wavve);
+                assertThat(notification.getTargetBillingOn()).isEqualTo(LocalDate.of(2026, 11, 7));
+                assertThat(notification.getTitle()).isEqualTo("웨이브 외 1건, 24,900원 결제 예정");
             });
             verify(pushSender).send(any());
         }
