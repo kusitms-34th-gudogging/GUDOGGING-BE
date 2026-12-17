@@ -260,6 +260,38 @@ class HomeUseCaseTest {
         }
 
         @Test
+        @DisplayName("usage.nudgeSubscriptionId: 이번 결제 주기에 점검한 구독은 빼고, 다음으로 결제일이 가까운 구독이다")
+        void returnsNudgeSubscriptionExcludingCheckedThisCycle() {
+            // given
+            Subscription checkedThisCycle = monthly("넷플릭스", 13500, today.plusDays(1));
+            Subscription notChecked = monthly("왓챠", 7900, today.plusDays(3));
+            givenSubscriptions(checkedThisCycle, notChecked);
+            givenChecks(check(checkedThisCycle, today.plusDays(1), 90, 1));
+
+            // when
+            HomeResponse response = homeUseCase.getHome(userId);
+
+            // then
+            assertThat(response.usage().nudgeSubscriptionId()).isEqualTo(notChecked.getId());
+        }
+
+        @Test
+        @DisplayName("usage.nudgeSubscriptionId: 모든 구독을 이번 결제 주기에 점검했으면 null이다")
+        void returnsNullNudgeWhenAllCheckedThisCycle() {
+            // given
+            Subscription first = monthly("넷플릭스", 13500, today.plusDays(1));
+            Subscription second = monthly("왓챠", 7900, today.plusDays(3));
+            givenSubscriptions(first, second);
+            givenChecks(check(first, today.plusDays(1), 90, 1), check(second, today.plusDays(3), 80, 2));
+
+            // when
+            HomeResponse response = homeUseCase.getHome(userId);
+
+            // then
+            assertThat(response.usage().nudgeSubscriptionId()).isNull();
+        }
+
+        @Test
         @DisplayName("usage.hasCheckup: 구독 종료 구독의 점검 기록도 점검 기록으로 본다")
         void returnsHasCheckupForEndedSubscription() {
             // given
