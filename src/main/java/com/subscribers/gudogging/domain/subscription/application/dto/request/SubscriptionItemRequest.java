@@ -19,7 +19,7 @@ import java.util.UUID;
  */
 public record SubscriptionItemRequest(
     UUID serviceId,
-    @Size(max = 30) String serviceName,
+    @Size(max = 50) String serviceName,
     @NotNull Category category,
     @NotNull @Positive Integer amount,
     @NotNull @Min(1) @Max(31) Integer billingCycleValue,

@@ -47,7 +47,7 @@ technical_spec:
             type: String
             required: false
             validation: >
-              @Size(max = 30), @Pattern(regexp = ".*\\S.*") — 보내면 공백만은 불가 (null은 통과).
+              @Size(max = 50), @Pattern(regexp = ".*\\S.*") — 보내면 공백만은 불가 (null은 통과).
               직접 입력 서비스: 있으면 strip() 후 저장, null이면 기존 이름 유지 / 사전 등록 서비스: 무시 (services.name 스냅샷 유지)
           - name: category
             type: Category
@@ -166,7 +166,7 @@ technical_spec:
     - "본인 구독만 수정 — 다른 회원 구독 · 삭제된 구독은 SUBSCRIPTION_NOT_FOUND"
     - "구독 중(ACTIVE)만 수정 가능 — ENDED는 SUBSCRIPTION_NOT_ACTIVE (Figma: 편집은 구독 중일 때만 노출, Notion 동일)"
     - "입력값 규칙은 구독 등록(SUBSCRIPTION-001)과 동일: amount > 0, billingCycleValue 1~31, nextBillingDate ≥ 오늘, category · billingCycleUnit · paymentMethod 필수"
-    - "서비스명: 직접 입력 서비스만 수정 (strip 후 1~30자), 사전 등록 서비스는 요청 serviceName 무시"
+    - "서비스명: 직접 입력 서비스만 수정 (strip 후 1~50자), 사전 등록 서비스는 요청 serviceName 무시"
     - "서비스(serviceId)는 바꿀 수 없음 — 다른 서비스로 바꾸려면 삭제 후 새로 등록"
     - "registration_source · status · is_steady_use · created_at(구독 시작일)은 변경하지 않음"
 

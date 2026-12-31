@@ -35,7 +35,7 @@ columns:
   - name:
       type: VARCHAR(50)
       nullable: false
-      description: "서비스명. 사전 등록 서비스는 services.name 스냅샷(수정 불가), 직접 입력은 1~30자"
+      description: "서비스명. 사전 등록 서비스는 services.name 스냅샷(수정 불가), 직접 입력은 1~50자"
   - category:
       type: VARCHAR(30)
       nullable: false
@@ -120,7 +120,7 @@ indexes:
   - "uk_subscriptions_user_active_service UNIQUE (user_id, active_service_id) — 이름은 Subscription.ACTIVE_SERVICE_UNIQUE_CONSTRAINT"
 
 constraints:
-  - "amount > 0, billing_cycle_value 1~31, 직접 입력 서비스명 1~30자, billing_anchor_on 과거 불가 — 요청 DTO에서 검증 (엔티티는 검증하지 않음)"
+  - "amount > 0, billing_cycle_value 1~31, 직접 입력 서비스명 1~50자, billing_anchor_on 과거 불가 — 요청 DTO에서 검증 (엔티티는 검증하지 않음)"
   - "편집(updatePaymentInfo, updateCustomName)·해지(cancel)는 ACTIVE 구독만(해지는 ENDED면 40406), 재등록(reactivate)은 ENDED 구독만(ACTIVE면 40407), 서비스명 수정은 직접 입력 서비스만 — UseCase에서 검증 후 엔티티 메서드 호출"
   - "같은 회원이 같은 service_id를 ACTIVE 상태로 중복 등록 불가 — 애플리케이션에서 검증 (A-02, A-09, A-13). 직접 등록은 SubscriptionUseCase.createSubscriptions에서 SubscriptionGetService.findActiveServiceIds(user)로 검사 (40401). 동시 등록은 uk_subscriptions_user_active_service가 막고, SubscriptionCreateService.createSubscriptions(saveAllAndFlush)가 이 제약 충돌을 DuplicateSubscriptionException(40401)으로 변환. 종료 · 삭제된 구독과 직접 입력 구독은 active_service_id가 NULL이라 제한하지 않음"
   - "조회는 항상 deleted = false 조건"
