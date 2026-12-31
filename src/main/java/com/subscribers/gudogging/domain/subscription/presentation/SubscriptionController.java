@@ -245,7 +245,7 @@ public class SubscriptionController {
             
             **요청값**
             - subscriptionId (UUID, 필수): 구독 ID (path variable)
-            - serviceName (String, 선택): 서비스 이름 (최대 30자, 공백만 불가). 직접 입력 서비스만 반영, null이면 기존 이름 유지
+            - serviceName (String, 선택): 서비스 이름 (최대 50자, 공백만 불가). 직접 입력 서비스만 반영, null이면 기존 이름 유지
             - category (String, 필수): 카테고리 코드 (VIDEO_OTT, MUSIC, SHOPPING_DELIVERY, EDUCATION, PRODUCTIVITY_AI, ENTERTAINMENT, ETC)
             - amount (Integer, 필수): 결제 금액 (원, 1 이상)
             - billingCycleValue (Integer, 필수): 결제 주기 값 (1~31)
@@ -319,7 +319,7 @@ public class SubscriptionController {
             
             **요청값**
             - subscriptionId (UUID, 필수): 구독 ID (path variable)
-            - serviceName (String, 선택): 서비스 이름 (최대 30자, 공백만 불가). 직접 입력 서비스만 반영
+            - serviceName (String, 선택): 서비스 이름 (최대 50자, 공백만 불가). 직접 입력 서비스만 반영
             - category (String, 필수): 카테고리 코드 (VIDEO_OTT, MUSIC, SHOPPING_DELIVERY, EDUCATION, PRODUCTIVITY_AI, ENTERTAINMENT, ETC)
             - amount (Integer, 필수): 결제 금액 (원, 1 이상)
             - billingCycleValue (Integer, 필수): 결제 주기 값 (1~31)
@@ -351,7 +351,7 @@ public class SubscriptionController {
             선택한 구독 확인(A-04) · 스크린샷 등록 확인(A-09) · Gmail 등록 확인(A-13)의 'N개 구독 등록하기'에서 여러 구독을 한 번에 등록합니다.
             등록 경로(source)는 구독의 등록 경로로 저장합니다.
             serviceId가 있으면 사전 등록 서비스로, 서비스명은 요청 serviceName을 무시하고 서비스 목록의 이름을 사용합니다.
-            serviceId가 null이면 직접 입력 서비스로, serviceName(앞뒤 공백 제거 후 1~30자)이 필수입니다.
+            serviceId가 null이면 직접 입력 서비스로, serviceName(앞뒤 공백 제거 후 1~50자)이 필수입니다.
             하나라도 등록할 수 없으면 전체가 실패하며 아무것도 저장하지 않습니다.
             - 한 요청에 같은 serviceId가 2번 이상이면 40402(400)
             - 없거나 비활성인 serviceId가 있으면 40301(404)
@@ -363,7 +363,7 @@ public class SubscriptionController {
             - source (String, 필수): 등록 경로 (MANUAL, SCREENSHOT, GMAIL)
             - subscriptions (List, 필수): 등록할 구독 목록 (1~50개)
               - serviceId (UUID, 선택): 사전 등록 서비스 ID. 직접 입력 서비스는 null
-              - serviceName (String, 직접 입력 시 필수): 서비스 이름 (최대 30자). serviceId가 있으면 무시
+              - serviceName (String, 직접 입력 시 필수): 서비스 이름 (최대 50자). serviceId가 있으면 무시
               - category (String, 필수): 카테고리 코드 (VIDEO_OTT, MUSIC, SHOPPING_DELIVERY, EDUCATION, PRODUCTIVITY_AI, ENTERTAINMENT, ETC)
               - amount (Integer, 필수): 결제 금액 (원, 1 이상)
               - billingCycleValue (Integer, 필수): 결제 주기 값 (1~31)

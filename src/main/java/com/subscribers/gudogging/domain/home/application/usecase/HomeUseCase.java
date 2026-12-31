@@ -139,7 +139,11 @@ public class HomeUseCase {
             .limit(MAX_USAGE_ITEMS)
             .map(subscription -> HomeUsageItemResponse.of(subscription, latestChecks.get(subscription.getId())))
             .toList();
-        UUID nudgeSubscriptionId = checkTargets.isEmpty() ? null : checkTargets.get(0).getId();
+        UUID nudgeSubscriptionId = checkTargets.stream()
+            .filter(subscription -> needsCheckup(subscription, latestChecks.get(subscription.getId()), today))
+            .findFirst()
+            .map(Subscription::getId)
+            .orElse(null);
         return HomeUsageResponse.of(
             !latestChecks.isEmpty(),
             nudgeSubscriptionId,
