@@ -17,7 +17,7 @@ import java.time.LocalDate;
  * 직접 입력 서비스는 null이면 기존 이름 유지, 사전 등록 서비스는 무시한다.
  */
 public record UpdateSubscriptionRequest(
-    @Size(max = 30) @Pattern(regexp = ".*\\S.*", message = "서비스 이름은 공백만 입력할 수 없습니다.") String serviceName,
+    @Size(max = 50) @Pattern(regexp = ".*\\S.*", message = "서비스 이름은 공백만 입력할 수 없습니다.") String serviceName,
     @NotNull Category category,
     @NotNull @Positive Integer amount,
     @NotNull @Min(1) @Max(31) Integer billingCycleValue,

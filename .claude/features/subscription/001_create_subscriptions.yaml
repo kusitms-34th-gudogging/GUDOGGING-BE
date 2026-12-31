@@ -54,7 +54,7 @@ technical_spec:
             type: String
             required: "serviceId가 null일 때만"
             validation: >
-              @Size(max = 30). serviceId가 null이면 strip() 후 1~30자 필수 —
+              @Size(max = 50). serviceId가 null이면 strip() 후 1~50자 필수 —
               @AssertTrue boolean isServiceNameValid() (serviceId != null || serviceName이 공백 아님).
               serviceId가 있으면 무시 (services.name 스냅샷 사용)
           - name: category
@@ -241,7 +241,7 @@ technical_spec:
     - "본인 구독으로만 등록 — userId는 Access Token에서만 받는다"
     - "subscriptions 1~50개"
     - "source 필수 (MANUAL / SCREENSHOT / GMAIL)"
-    - "serviceId가 null이면 serviceName 필수(strip 후 1~30자), serviceId가 있으면 serviceName 무시하고 services.name 스냅샷"
+    - "serviceId가 null이면 serviceName 필수(strip 후 1~50자), serviceId가 있으면 serviceName 무시하고 services.name 스냅샷"
     - "amount > 0, billingCycleValue 1~31, nextBillingDate ≥ 오늘, category·billingCycleUnit·paymentMethod 필수"
     - "같은 요청에 같은 serviceId 중복 불가 (A-02 '동일 서비스 중복 선택 불가')"
     - "삭제·비활성 서비스로 등록 불가"

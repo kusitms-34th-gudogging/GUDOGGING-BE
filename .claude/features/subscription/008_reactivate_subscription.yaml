@@ -45,7 +45,7 @@ technical_spec:
         body:
           dto: ReactivateSubscriptionRequest (record, @Valid) — UpdateSubscriptionRequest와 같은 필드 · 검증
           fields:
-            - "serviceName (String, 선택): @Size(max = 30) · 공백만 불가. 직접 입력 서비스만 반영(strip), null이면 기존 이름 유지, 사전 등록 서비스는 무시"
+            - "serviceName (String, 선택): @Size(max = 50) · 공백만 불가. 직접 입력 서비스만 반영(strip), null이면 기존 이름 유지, 사전 등록 서비스는 무시"
             - "category (Enum, 필수): VIDEO_OTT / MUSIC / SHOPPING_DELIVERY / EDUCATION / PRODUCTIVITY_AI / ENTERTAINMENT / ETC"
             - "amount (Integer, 필수): @Positive"
             - "billingCycleValue (Integer, 필수): 1~31"
